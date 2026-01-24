@@ -8,7 +8,10 @@ import (
 )
 
 func InitRouter(app *gin.Engine, db *pgxpool.Pool) {
+	// utils.InitValidator()
+
 	// --- ROUTE ---
+	InitProductRouter(app, db)
 
 	app.NoRoute(func(ctx *gin.Context) {
 		ctx.JSON(404, model.ResponFailed{
